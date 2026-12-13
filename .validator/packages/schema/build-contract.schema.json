@@ -1,0 +1,201 @@
+{
+  "$id": "https://openintent.io/schemas/v1alpha1/build-contract.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "baselineVersion",
+    "implementation",
+    "security",
+    "observability"
+  ],
+  "properties": {
+    "apiVersion": { "const": "openintent.io/v1alpha1" },
+    "kind": { "const": "BuildContract" },
+    "baselineVersion": { "const": "1.0.0" },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brief",
+        "policyTemplate",
+        "evidenceTemplate",
+        "approvalAuthority",
+        "requirementIds"
+      ],
+      "properties": {
+        "brief": { "$ref": "#/$defs/path" },
+        "policyTemplate": { "$ref": "#/$defs/path" },
+        "evidenceTemplate": { "$ref": "#/$defs/path" },
+        "approvalAuthority": { "const": "external-user-policy" },
+        "requirementIds": { "const": ["IMP-001", "IMP-002", "IMP-003"] }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["threatModel", "controls", "requirementIds"],
+      "properties": {
+        "threatModel": { "$ref": "#/$defs/path" },
+        "controls": { "$ref": "#/$defs/path" },
+        "requirementIds": { "const": ["SEC-001", "SEC-002", "SEC-003"] }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentation",
+        "requirementIds",
+        "instrumentationDefault",
+        "exportDefault",
+        "protocol",
+        "signals",
+        "resourceAttributes",
+        "propagation",
+        "sampling",
+        "limits",
+        "privacy",
+        "configuration",
+        "serviceName",
+        "workflows",
+        "metrics",
+        "logEvents"
+      ],
+      "properties": {
+        "documentation": { "$ref": "#/$defs/path" },
+        "requirementIds": { "const": ["OTEL-001", "OTEL-002", "OTEL-003", "OTEL-004"] },
+        "instrumentationDefault": { "const": "enabled" },
+        "exportDefault": { "const": "disabled-until-configured" },
+        "protocol": { "const": "http/protobuf" },
+        "signals": { "const": ["traces", "metrics", "logs"] },
+        "resourceAttributes": {
+          "const": [
+            "service.name",
+            "service.version",
+            "service.instance.id",
+            "deployment.environment.name"
+          ]
+        },
+        "propagation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["traceContext", "baggageDefault"],
+          "properties": {
+            "traceContext": { "const": "w3c" },
+            "baggageDefault": { "const": "disabled" }
+          }
+        },
+        "sampling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strategy", "defaultRatio", "acceptanceTestRatio"],
+          "properties": {
+            "strategy": { "const": "parentbased-traceidratio" },
+            "defaultRatio": { "const": 0.1 },
+            "acceptanceTestRatio": { "const": 1 }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "queueItemsPerSignal",
+            "batchItems",
+            "exportTimeoutMs",
+            "shutdownFlushMs",
+            "maxAttempts",
+            "retryMinMs",
+            "retryMaxMs",
+            "metricSeriesPerInstrument",
+            "attributesPerRecord",
+            "attributeValueCharacters"
+          ],
+          "properties": {
+            "queueItemsPerSignal": { "const": 2048 },
+            "batchItems": { "const": 256 },
+            "exportTimeoutMs": { "const": 3000 },
+            "shutdownFlushMs": { "const": 2000 },
+            "maxAttempts": { "const": 3 },
+            "retryMinMs": { "const": 1000 },
+            "retryMaxMs": { "const": 10000 },
+            "metricSeriesPerInstrument": { "const": 1000 },
+            "attributesPerRecord": { "const": 32 },
+            "attributeValueCharacters": { "const": 256 }
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributePolicy",
+            "payloadCaptureDefault",
+            "credentialCapture",
+            "personalDataDefault",
+            "metricIdentifierLabels",
+            "auditTrail"
+          ],
+          "properties": {
+            "attributePolicy": { "const": "allowlist" },
+            "payloadCaptureDefault": { "const": "disabled" },
+            "credentialCapture": { "const": "forbidden" },
+            "personalDataDefault": { "const": "excluded" },
+            "metricIdentifierLabels": { "const": "forbidden" },
+            "auditTrail": { "const": "separate-unsampled" }
+          }
+        },
+        "configuration": {
+          "const": {
+            "endpoint": "OTEL_EXPORTER_OTLP_ENDPOINT",
+            "headers": "OTEL_EXPORTER_OTLP_HEADERS",
+            "serviceName": "OTEL_SERVICE_NAME",
+            "resourceAttributes": "OTEL_RESOURCE_ATTRIBUTES",
+            "disableSdk": "OTEL_SDK_DISABLED",
+            "traceSampler": "OTEL_TRACES_SAMPLER",
+            "traceSamplerArgument": "OTEL_TRACES_SAMPLER_ARG",
+            "signalExporters": [
+              "OTEL_TRACES_EXPORTER",
+              "OTEL_METRICS_EXPORTER",
+              "OTEL_LOGS_EXPORTER"
+            ]
+          }
+        },
+        "serviceName": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,79}$" },
+        "workflows": { "$ref": "#/$defs/names" },
+        "logEvents": { "$ref": "#/$defs/names" },
+        "metrics": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "instrument", "unit", "attributes"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9_.]{0,99}$" },
+              "instrument": { "enum": ["counter", "histogram", "gauge", "updowncounter"] },
+              "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+              "attributes": {
+                "type": "array",
+                "maxItems": 6,
+                "uniqueItems": true,
+                "items": { "enum": ["operation", "outcome", "signal", "phase", "status", "role"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,99}$" }
+    }
+  }
+}

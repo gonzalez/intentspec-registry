@@ -1,0 +1,19 @@
+title: Columnar query and ingestion paths
+description: Queries read selected compressed columns. Inserts publish durable segments before background consolidation. Shards and replicas are required only by the distributed profile.
+nodes:
+  - { id: clients, label: SQL clients, detail: Queries and typed parameters, column: 0, row: 0 }
+  - { id: batches, label: Batch clients, detail: Rows and acknowledgement mode, column: 2, row: 0 }
+  - { id: planner, label: Query boundary, detail: "Authorize, plan, prune", column: 0, row: 1 }
+  - { id: ingest, label: Ingestion boundary, detail: Validate and acknowledge, column: 2, row: 1 }
+  - { id: execution, label: Column execution, detail: Scan and exact aggregation, column: 0, row: 2 }
+  - { id: segments, label: Compressed segments, detail: Durable column-selective data, column: 2, row: 2 }
+  - { id: cluster, label: Shards and replicas, detail: Distributed profile only, column: 0, row: 3 }
+  - { id: maintenance, label: Consolidation and backups, detail: Preserve logical data boundaries, column: 2, row: 3 }
+edges:
+  - { from: clients, to: planner, label: SQL }
+  - { from: planner, to: execution, label: Query plan }
+  - { from: execution, to: segments, label: Read selected columns }
+  - { from: batches, to: ingest, label: Batch insert }
+  - { from: ingest, to: segments, label: Durable publish }
+  - { from: segments, to: maintenance, label: Maintain and snapshot }
+  - { from: execution, to: cluster, label: Route and merge }

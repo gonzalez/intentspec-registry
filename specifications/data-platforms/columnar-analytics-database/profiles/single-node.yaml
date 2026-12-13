@@ -1,0 +1,9 @@
+apiVersion: openintent.io/v1alpha1
+kind: Profile
+name: single-node
+description: A persistent standalone analytical database with recovery, access control, and reproducible workload evidence.
+constraints:
+  - Store acknowledged data durably on one node and verify restart during consolidation.
+  - Execute every base requirement; CAD-007 is explicitly not applicable to this profile.
+  - Run the full million-row query workload and isolated backup restore.
+  - No external hosted service is mandatory; authentication and secret protection remain required.

@@ -1,0 +1,10 @@
+apiVersion: openintent.io/v1alpha1
+kind: Profile
+name: distributed
+description: A sharded and replicated analytical deployment with explicit acknowledgement and incomplete-result boundaries.
+constraints:
+  - Deploy at least two shards with two replicas per shard and record any coordinator or coordination dependencies.
+  - Execute all base requirements and CAD-007 with deterministic shard routing.
+  - Test a write mode requiring acknowledgement by two replicas in the target shard.
+  - Fail complete-result queries on an unavailable shard and document freshness and partition behavior.
+  - Authenticate and encrypt internal replication and distributed query connections.

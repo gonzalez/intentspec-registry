@@ -1,0 +1,16 @@
+constraints:
+  - No mandatory vendor, implementation language, database, collector distribution, or hosted service.
+  - Management artifacts are declarative data and must not execute package-supplied commands or templates.
+  - Maximum accepted resource document size is 1 MiB; larger submissions receive a clear size error before rendering.
+  - Parameter types include string, boolean, integer, number, enum, list, and map with documented nested validation.
+  - Retry intervals have a documented positive minimum and finite maximum; superseded revisions are coalesced per agent.
+  - No insecure non-loopback transport or default shared production credential.
+security:
+  - Separate human authentication, agent enrollment, and session-signing credentials where sessions are used.
+  - Authorization applies equally to UI, CLI, exports, and agent acknowledgements.
+  - Secret references only in portable exports; redact resolved values in diagnostics.
+outOfScope:
+  - Telemetry storage, query engines, dashboards, and alert evaluation.
+  - Exactly-once telemetry delivery or guaranteed downstream availability.
+  - Mandatory multi-tenant hosting, clustering, automated rollback, or unattended agent upgrades.
+  - Hosted conformance execution or claims of independently verified implementations.

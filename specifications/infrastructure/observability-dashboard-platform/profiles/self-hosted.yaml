@@ -1,0 +1,9 @@
+apiVersion: openintent.io/v1alpha1
+kind: Profile
+name: self-hosted
+description: Authenticated durable deployment with external data-source boundaries and the full proposed workload gate.
+constraints:
+  - Encrypt and authenticate non-loopback application, backend, and collector connections with verified peers.
+  - Retain role enforcement, server-side secrets, destination policy, audit, and durable atomic resource changes.
+  - Execute every domain and baseline procedure, including the 1000-dashboard performance workload.
+  - Document deployment hardware, tool versions, backend simulation delays, browser version, and raw observations.

@@ -1,0 +1,37 @@
+tests:
+  - id: CAD-TEST-001
+    category: storage
+    description: Round-trip types, inspect column-selective pruning, and preserve duplicate sorting keys.
+    requirements: [CAD-001]
+  - id: CAD-TEST-002
+    category: ingestion
+    description: Restart after durable acknowledgement and interrupt malformed or uncertain batches.
+    requirements: [CAD-002]
+  - id: CAD-TEST-003
+    category: correctness
+    description: Compare all required SQL features and numeric/null boundaries with an independent oracle.
+    requirements: [CAD-003]
+  - id: CAD-TEST-004
+    category: resource-control
+    description: Inspect plans, cancel work, exceed each query limit, and verify terminal result status.
+    requirements: [CAD-004]
+  - id: CAD-TEST-005
+    category: lifecycle
+    description: Add a column and execute retention with visible completion and injected maintenance failure.
+    requirements: [CAD-005]
+  - id: CAD-TEST-006
+    category: recovery
+    description: Restore a consistent backup, reject corruption, and restart during consolidation.
+    requirements: [CAD-006, CAD-009]
+  - id: CAD-TEST-007
+    category: distributed
+    description: Compare two-shard results and inject replica loss, unavailable shards, and catch-up.
+    requirements: [CAD-007]
+  - id: CAD-TEST-008
+    category: security
+    description: Exercise role denials, cached-result revocation, connector isolation, transport, and canary redaction.
+    requirements: [CAD-008, CAD-009]
+  - id: CAD-TEST-009
+    category: performance
+    description: Record full million-row workload timings and verify every result against the oracle.
+    requirements: [CAD-010, CAD-003, CAD-004]

@@ -1,0 +1,15 @@
+constraints:
+  - No mandatory vendor, runtime language, compression codec, storage engine name, cloud service, or coordination product.
+  - Publish the supported SQL subset, value conversions, atomic insert boundaries, visibility rules, and retry semantics.
+  - Sorting keys do not imply uniqueness; exact queries must not silently use approximate algorithms.
+  - Publish positive finite request-size, memory, runtime, result-size, and concurrency limits.
+  - Invalid or incomplete work must never be presented as complete successful output.
+security:
+  - Authentication and validated encrypted transport for all non-loopback client and internal connections.
+  - Current authorization applies to cached results and distributed subqueries.
+  - Restrict external file and network connectors by explicit privilege.
+outOfScope:
+  - Full multi-table transactions and high-rate point updates.
+  - Mandatory automatic resharding, serverless hosting, or universal linearizability.
+  - Wire-level or SQL-dialect compatibility with any named database.
+  - Executable hosted conformance or independently verified implementation claims.

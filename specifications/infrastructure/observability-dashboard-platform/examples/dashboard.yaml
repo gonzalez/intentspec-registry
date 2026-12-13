@@ -1,0 +1,24 @@
+# Synthetic illustrative resource; an implementation may use another documented wire format.
+kind: Dashboard
+formatVersion: 1.0.0
+metadata:
+  project: amber
+  name: service-health
+  title: Service health
+spec:
+  time: { mode: absolute, start: "2026-01-01T00:00:00Z", end: "2026-01-01T00:02:00Z" }
+  refreshSeconds: 0
+  dataSources:
+    - name: fixture
+      plugin: { kind: synthetic-timeseries, version: 1.0.0 }
+      endpointReference: approved-fixture-backend
+      credentialReference: fixture-read-token
+  variables:
+    - { name: region, type: text, value: west, shareable: false }
+  panels:
+    - id: throughput
+      title: Throughput
+      plugin: { kind: time-series, version: 1.0.0 }
+      unit: requests/s
+      query: { source: fixture, series: requests, filters: { regionVariable: region } }
+      layout: { row: 0, column: 0, width: 12, height: 4 }

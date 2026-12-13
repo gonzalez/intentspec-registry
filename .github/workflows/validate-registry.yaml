@@ -1,0 +1,37 @@
+name: Validate registry contribution
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Validate FactorySpec
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out proposed registry data
+        uses: actions/checkout@v4
+        with:
+          path: registry
+          persist-credentials: false
+      - name: Check out trusted validator
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: trusted/.validator/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: trusted/.validator
+      - run: npm run typecheck
+        working-directory: trusted/.validator
+      - run: npm run validate
+        working-directory: trusted/.validator
+        env:
+          REGISTRY_PATH: ${{ github.workspace }}/registry

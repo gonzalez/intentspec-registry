@@ -1,0 +1,24 @@
+# Illustrative logical shape, not a prescribed collector-native syntax.
+name: pipeline-a
+selector:
+  stage: test
+pipelines:
+  - signals: [logs]
+    source:
+      type: synthetic-input
+      parameters:
+        records: 10
+    processors:
+      - type: add-attribute
+        parameters:
+          key: deployment
+          value: test
+    destinations:
+      - type: test-sink
+        parameters:
+          name: primary
+          credentialRef: secrets/test-primary
+      - type: test-sink
+        parameters:
+          name: secondary
+          credentialRef: secrets/test-secondary

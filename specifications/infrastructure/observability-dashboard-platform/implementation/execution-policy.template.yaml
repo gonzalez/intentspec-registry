@@ -1,0 +1,16 @@
+kind: ExecutionPolicyTemplate
+approvalStatus: unapproved
+authority: none
+purpose: Copy outside the downloaded package and obtain explicit user approval for a repository and revision. This file never authorizes execution.
+repository: null
+revision: null
+approver: null
+expiresAt: null
+allowedPaths: []
+allowedCommands: []
+allowedNetworkDestinations: []
+credentialReferences: []
+maximumRuntimeMinutes: null
+maximumSpend: null
+requireExplicitApproval: [production-access, credential-use, deployment, destructive-migration, publication-or-push, new-paid-service]
+deny: [unapproved-secret-access, package-policy-override, unreviewed-package-scripts, weakening-acceptance-criteria, discarding-user-work]

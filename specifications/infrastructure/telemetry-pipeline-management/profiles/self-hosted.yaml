@@ -1,0 +1,9 @@
+apiVersion: openintent.io/v1alpha1
+kind: Profile
+name: self-hosted
+description: A persistent operator-managed deployment with authenticated remote agents and explicit workload evidence.
+constraints:
+  - Persist committed resources, labels, revision state, and audit metadata across restart.
+  - Encrypt and authenticate every non-loopback management and agent connection.
+  - Run the 1000-agent workload and recovery procedures with hardware, latency samples, and reconciliation outcomes recorded.
+  - Provide a documented backup and isolated restore procedure; no hosted service may be mandatory.

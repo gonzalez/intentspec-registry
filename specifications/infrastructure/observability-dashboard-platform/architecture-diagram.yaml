@@ -1,0 +1,18 @@
+title: Dashboard management and query flow
+description: Authorized clients manage durable definitions. A scoped resolver and guarded query gateway fetch external observability data for isolated panel rendering.
+nodes:
+  - { id: clients, label: Dashboard UI and CLI, detail: Authorized views and edits, column: 0, row: 0 }
+  - { id: management, label: Management boundary, detail: Authorize and validate revisions, column: 0, row: 1 }
+  - { id: store, label: Resource store, detail: Definitions and separate audit, column: 1, row: 1 }
+  - { id: resolver, label: View resolver, detail: Scope variables and time snapshot, column: 0, row: 2 }
+  - { id: gateway, label: Query gateway, detail: Secrets and destination policy, column: 0, row: 3 }
+  - { id: sources, label: External data sources, detail: Versioned bounded adapters, column: 1, row: 3 }
+  - { id: renderer, label: Panel renderer, detail: Current generation results only, column: 1, row: 4 }
+edges:
+  - { from: clients, to: management, label: Views and changes }
+  - { from: management, to: store, label: Atomic commit }
+  - { from: store, to: resolver, label: Validated definitions }
+  - { from: management, to: resolver, label: Authorized view }
+  - { from: resolver, to: gateway, label: Resolved queries }
+  - { from: gateway, to: sources, label: Approved requests }
+  - { from: sources, to: renderer, label: Normalized results }

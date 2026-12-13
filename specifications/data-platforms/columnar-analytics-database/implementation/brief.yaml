@@ -1,0 +1,31 @@
+kind: ImplementationBrief
+status: needs-user-input
+specification:
+  reference: openintent://data-platforms/columnar-analytics-database@1.1.1
+  registryUrl: null
+  artifactHashes: {}
+target:
+  repository: null
+  revision: null
+  profile: null
+  allowedPaths: []
+  protectedPaths: []
+  externalApprovedPolicy: null
+environment:
+  toolchain: []
+  dependencies: []
+  secretReferences: []
+  commands:
+    setup: null
+    build: null
+    test: null
+    acceptance: null
+    security: null
+    run: null
+decisions:
+  fixed: [requirements, acceptance-criteria, security-boundaries, observability-baseline]
+  agentMayChoose: []
+  requireClarification: [conflicting-requirements, missing-contracts, public-contract-changes, new-external-services]
+delivery:
+  required: [source-and-pinned-dependencies, executable-acceptance-tests, requirement-to-test-map, operations-and-rollback-docs, sbom-and-security-reports, evidence-with-hashes]
+blockingRule: Unfilled target, profile, commands, or externally approved policy blocks implementation. Missing decisions are not assumed permissions.

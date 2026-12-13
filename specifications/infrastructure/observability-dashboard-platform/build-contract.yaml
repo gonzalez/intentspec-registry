@@ -1,0 +1,67 @@
+apiVersion: openintent.io/v1alpha1
+kind: BuildContract
+baselineVersion: 1.0.0
+implementation:
+  brief: implementation/brief.yaml
+  policyTemplate: implementation/execution-policy.template.yaml
+  evidenceTemplate: implementation/evidence-report.template.yaml
+  approvalAuthority: external-user-policy
+  requirementIds: [IMP-001, IMP-002, IMP-003]
+security:
+  threatModel: security/threat-model.md
+  controls: security/controls.yaml
+  requirementIds: [SEC-001, SEC-002, SEC-003]
+observability:
+  documentation: observability/README.md
+  requirementIds: [OTEL-001, OTEL-002, OTEL-003, OTEL-004]
+  instrumentationDefault: enabled
+  exportDefault: disabled-until-configured
+  protocol: http/protobuf
+  signals: [traces, metrics, logs]
+  resourceAttributes: [service.name, service.version, service.instance.id, deployment.environment.name]
+  propagation:
+    traceContext: w3c
+    baggageDefault: disabled
+  sampling:
+    strategy: parentbased-traceidratio
+    defaultRatio: 0.1
+    acceptanceTestRatio: 1
+  limits:
+    queueItemsPerSignal: 2048
+    batchItems: 256
+    exportTimeoutMs: 3000
+    shutdownFlushMs: 2000
+    maxAttempts: 3
+    retryMinMs: 1000
+    retryMaxMs: 10000
+    metricSeriesPerInstrument: 1000
+    attributesPerRecord: 32
+    attributeValueCharacters: 256
+  privacy:
+    attributePolicy: allowlist
+    payloadCaptureDefault: disabled
+    credentialCapture: forbidden
+    personalDataDefault: excluded
+    metricIdentifierLabels: forbidden
+    auditTrail: separate-unsampled
+  configuration:
+    endpoint: OTEL_EXPORTER_OTLP_ENDPOINT
+    headers: OTEL_EXPORTER_OTLP_HEADERS
+    serviceName: OTEL_SERVICE_NAME
+    resourceAttributes: OTEL_RESOURCE_ATTRIBUTES
+    disableSdk: OTEL_SDK_DISABLED
+    traceSampler: OTEL_TRACES_SAMPLER
+    traceSamplerArgument: OTEL_TRACES_SAMPLER_ARG
+    signalExporters: [OTEL_TRACES_EXPORTER, OTEL_METRICS_EXPORTER, OTEL_LOGS_EXPORTER]
+  serviceName: observability-dashboard-platform
+  workflows: [management.request, dashboard.validate, dashboard.commit, variable.resolve, query.execute, panel.render, background.refresh, backup.restore, dependency.call]
+  metrics:
+    - name: dashboard.operation.count
+      instrument: counter
+      unit: "{operation}"
+      attributes: [operation, outcome]
+    - name: dashboard.operation.duration
+      instrument: histogram
+      unit: s
+      attributes: [operation, outcome]
+  logEvents: [startup, shutdown, operation.failed, exporter.degraded, dashboard.rejected, datasource.failed]

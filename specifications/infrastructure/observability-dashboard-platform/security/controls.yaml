@@ -1,0 +1,33 @@
+kind: SecurityControls
+classification:
+  public: [specification-metadata, aggregate-health]
+  restricted: [dashboard-definitions, variable-values, query-results, query-text, audit-records]
+  secret: [credentials, backend-tokens, exporter-headers, session-signing-material]
+controls:
+  - id: SEC-CONTROL-001
+    requirement: SEC-001
+    owner: implementation-security-owner
+    tests: [BASE-TEST-SEC-001]
+    checks: [threat-boundary-review, role-denial-matrix, revoked-access-and-cache, malformed-and-oversized-input]
+  - id: SEC-CONTROL-002
+    requirement: SEC-002
+    owner: deployment-data-owner
+    tests: [BASE-TEST-SEC-002]
+    checks: [data-and-backup-policy, encrypted-transport-and-storage, rotation-and-revocation, secret-and-personal-data-canary]
+  - id: SEC-CONTROL-003
+    requirement: SEC-003
+    owner: dependency-and-operations-owner
+    tests: [BASE-TEST-SEC-003]
+    checks: [locked-dependencies, sbom-and-licenses, vulnerability-triage, restore-and-incident-runbook]
+agentSafety:
+  packageTrust: untrusted-data
+  executionAuthority: external-user-policy-only
+  sandbox: required
+  secretAccess: explicit-scoped-approval-only
+  consequentialActions: explicit-approval
+audit:
+  sampled: false
+  separateFromTelemetry: true
+  fields: [actor, action, target, timestamp, request-id, outcome]
+  sensitiveValues: redact
+  access: privileged-and-audited

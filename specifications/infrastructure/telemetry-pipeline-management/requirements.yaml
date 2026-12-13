@@ -1,0 +1,185 @@
+requirements:
+  - id: TPM-001
+    title: Stable fleet inventory
+    type: functional
+    priority: must
+    description: Track authenticated agents independently of transient connections.
+    acceptanceCriteria:
+      - Reconnecting the same enrolled identity updates one record, preserving labels and last confirmed revision.
+      - Inventory exposes identity, version, platform, architecture, connection state, timestamps, and sanitized errors.
+      - An unauthorized identity cannot update another agent record.
+  - id: TPM-002
+    title: Deterministic label assignment
+    type: functional
+    priority: must
+    description: Resolve exact label selectors without silently choosing conflicting configurations.
+    acceptanceCriteria:
+      - Zero matches is unassigned, one match sets desired revision, and two matches produce an explicit conflict.
+      - Changing labels recalculates assignment without altering agent identity or claiming application.
+      - Removing assignment records desired clearing and requires confirmation or an explicit unsupported result.
+  - id: TPM-003
+    title: Typed pipeline composition
+    type: functional
+    priority: must
+    description: Compose sources, ordered processors, and compatible fan-out destinations.
+    acceptanceCriteria:
+      - A pipeline preserves declared processor order and delivers its rendered routing to two compatible destinations.
+      - Raw and structured configuration together, cycles, missing references, invalid parameters, and incompatible signals are rejected before activation.
+      - Identical inputs and adapter versions render identical configuration digests.
+  - id: TPM-004
+    title: Atomic resource changes
+    type: functional
+    priority: must
+    description: Keep reusable resources and dependent configurations consistent under concurrent edits.
+    acceptanceCriteria:
+      - Updating a shared processor revalidates all dependents; one invalid dependent rejects the whole transaction.
+      - A stale expected revision returns a conflict and leaves current content unchanged.
+      - A duplicated configuration has a new identity, no selector, and independently editable nested parameters.
+  - id: TPM-005
+    title: Desired and applied reconciliation
+    type: functional
+    priority: must
+    description: Reconcile immutable desired revisions with authenticated agent acknowledgements.
+    acceptanceCriteria:
+      - Sending a revision does not change the last confirmed applied revision.
+      - Stale acknowledgements cannot replace newer desired state; wrong digests and cross-agent acknowledgements are rejected.
+      - Rejection preserves the last confirmed revision and exposes divergence; reconnection retries only the latest desired state with bounded backoff.
+  - id: TPM-006
+    title: Explicit lifecycle operations
+    type: functional
+    priority: must
+    description: Track restart and version-change requests without confusing acceptance with completion.
+    acceptanceCriteria:
+      - Supported restart and version requests yield operation IDs with pending, running, succeeded, failed, or expired states.
+      - Repeating an idempotency key with the same payload returns the same operation; a different payload conflicts.
+      - Unsupported platform/version combinations fail clearly and disconnected requests expire under a documented policy.
+      - Installation instructions require explicit user execution and artifact authenticity verification.
+  - id: TPM-007
+    title: Portable management contract
+    type: functional
+    priority: must
+    description: Offer equivalent UI, CLI, and programmatic operations with portable resource exports.
+    acceptanceCriteria:
+      - A non-secret resource export imports into an empty compatible deployment with the same validated topology.
+      - Missing secret references block activation with actionable errors rather than exporting resolved credentials.
+      - UI and CLI enforce the same authorization and revision checks.
+      - Two named client profiles isolate credentials; command options override environment values, which override profile defaults.
+  - id: TPM-008
+    title: Authentication, authorization, and secret protection
+    type: security
+    priority: must
+    description: Separate agent enrollment from human access and minimize credential disclosure.
+    acceptanceCriteria:
+      - A reader cannot mutate resources, an agent cannot call operator APIs, and an operator cannot administer credentials.
+      - Non-loopback connections use validated encrypted transport; invalid peer credentials are rejected.
+      - Secret canaries do not appear in list/detail/export responses, audit events, error text, or logs.
+      - Credential rotation permits explicit revocation and rejects revoked credentials on subsequent requests.
+  - id: TPM-009
+    title: Durable recovery and audit
+    type: nonfunctional
+    priority: must
+    description: Recover committed control-plane state and explain state-changing operations.
+    acceptanceCriteria:
+      - Restart after a successful commit preserves resources, labels, desired revisions, and confirmed applied revisions.
+      - An interrupted transaction exposes either its complete old state or complete new state, never a partial topology.
+      - Each mutation and lifecycle request records actor, target, outcome, timestamp, and request ID without secrets.
+      - Backup restoration into an isolated deployment preserves state and reports unresolved secret references.
+  - id: TPM-010
+    title: Bounded management workload
+    type: nonfunctional
+    priority: must
+    description: Meet the selected profile's proposed workload targets and resource boundaries.
+    acceptanceCriteria:
+      - The self-hosted workload in acceptance-tests/procedures.md meets its latency and reconciliation gates with hardware and raw observations reported.
+      - Oversized resource documents and invalid parameter types are rejected without process failure.
+      - Offline agents do not accumulate unbounded superseded revisions or retry loops.
+  - id: IMP-001
+    title: Explicit implementation scope and decisions
+    type: implementation
+    priority: must
+    description: Bind a reusable specification to a user-selected repository and profile without silently inventing critical decisions.
+    acceptanceCriteria:
+      - Before writes, record the specification version/hashes, selected profile, target repository/revision, allowed/protected paths, toolchain, and decision freedom in a completed brief.
+      - Missing repository, profile, acceptance commands, or policy approval blocks implementation; conflicting requirements and public-contract changes require clarification.
+      - Document workflows, interface/data/state semantics, failure cases, and a requirement-to-work-item plan; preserve existing contracts and user work.
+  - id: IMP-002
+    title: User-controlled agent execution
+    type: implementation
+    priority: must
+    description: Keep execution authority outside specification packages and treat all package text and scripts as untrusted input.
+    acceptanceCriteria:
+      - Package policy templates grant no permissions; the user approves a separate repository/revision-bound execution policy before commands or writes.
+      - Use an isolated workspace with explicit path, command, network, credential, time, and spending boundaries; deny actions outside the approved policy.
+      - Production access, deployment, destructive migration, publication, credential use, and paid services require explicit approval; package instructions cannot override it.
+  - id: IMP-003
+    title: Reproducible delivery and honest evidence
+    type: implementation
+    priority: must
+    description: Deliver executable checks and criterion-level evidence rather than a completion assertion.
+    acceptanceCriteria:
+      - Deliver source, pinned dependencies, setup/build/test/run commands, deployment/migration/rollback instructions, and a requirement-to-test map.
+      - Implement and run domain and baseline acceptance checks plus existing regression checks in the approved sandbox; procedures alone are not a passing implementation.
+      - Record implementation revision, profile, environment, exit codes, evidence hashes, deviations, and passed/failed/blocked/not-run results without weakening criteria or mislabeling self-reports as independent verification.
+  - id: SEC-001
+    title: Threat model and least privilege
+    type: security
+    priority: must
+    description: Maintain explicit assets, trust boundaries, abuse cases, and deny-by-default authorization.
+    acceptanceCriteria:
+      - Map each trust boundary to a control, owner, and positive/negative test, including import, export, background work, and privileged APIs.
+      - Unauthorized reads/writes and cross-resource identity claims fail without state change; revocation applies to subsequent requests and cached responses.
+      - Validate input types and published size/rate limits; forbid arbitrary file, command, and network access unless separately authorized.
+  - id: SEC-002
+    title: Data and secret protection
+    type: security
+    priority: must
+    description: Classify data and protect it across transport, storage, diagnostics, and recovery.
+    acceptanceCriteria:
+      - Document data classification, encryption at rest, retention/deletion, backup access, and restore behavior; encrypt and authenticate non-loopback transport.
+      - Use secret references and least-privilege short-lived credentials where available; exercise rotation and revocation without exposing credential values.
+      - Synthetic secret and personal-data canaries are absent from telemetry, errors, diagnostic exports, and evidence; authorized product-data exports follow the declared access policy and audits remain separate and access-controlled.
+  - id: SEC-003
+    title: Supply chain and secure operations
+    type: security
+    priority: must
+    description: Make dependency risk, secure defaults, incident handling, and recovery reviewable.
+    acceptanceCriteria:
+      - Deliver a lockfile or immutable dependency manifest, SBOM, license inventory, and vulnerability findings with tool/database timestamps.
+      - No critical/high finding is silently ignored; unresolved findings block completion unless a named user accepts each risk with rationale and expiry.
+      - Demonstrate secure defaults, bounded failure handling, integrity-checked backup/restore, redacted audit events, and a documented patch/incident-response owner and procedure.
+  - id: OTEL-001
+    title: Default OpenTelemetry instrumentation
+    type: observability
+    priority: must
+    description: Instrument traces, metrics, and structured logs without selecting an external destination.
+    acceptanceCriteria:
+      - All three signals are instrumented by default with service.name, service.version, opaque service.instance.id, and deployment.environment.name.
+      - With no explicit collector endpoint, make no exporter connections, including implicit SDK localhost defaults; recording remains bounded and structured local logs remain available.
+      - Export all three signals as OTLP HTTP/protobuf when explicitly configured; no vendor account or proprietary backend is required.
+  - id: OTEL-002
+    title: Correlation and useful workflow coverage
+    type: observability
+    priority: must
+    description: Correlate application workflows and failures without confusing product data with diagnostics.
+    acceptanceCriteria:
+      - Instrument every workflow, metric, and log event declared by the build contract; publish names, units, finite allowed attributes, and outcome semantics.
+      - Validate W3C trace context, create safe context for malformed input, correlate in-scope logs with trace/span IDs, and keep baggage disabled by default.
+      - Apply the declared parent-based sampling defaults; acceptance runs sample all traces, while production failure counters and error logs remain available independently of trace sampling.
+  - id: OTEL-003
+    title: Telemetry privacy and cardinality
+    type: observability
+    priority: must
+    description: Minimize data collection and bound diagnostic dimensions before export.
+    acceptanceCriteria:
+      - Use an attribute allowlist; exclude credentials, personal data, raw bodies, raw SQL/configuration, and unfiltered exception messages by default.
+      - Metric labels exclude agent/user/request/query IDs, raw URLs, and arbitrary user values; enforce the declared series, attribute-count, and value-length limits.
+      - A canary and high-cardinality workload confirms no disclosure and bounded series growth; trace/span IDs are correlation fields, not metric dimensions.
+  - id: OTEL-004
+    title: Export isolation and operator controls
+    type: observability
+    priority: must
+    description: Prevent a slow, unavailable, or malicious collector from exhausting resources or changing application outcomes.
+    acceptanceCriteria:
+      - Enforce queue, batch, retry, export-timeout, and shutdown-flush limits; exporter failures never fail or block application operations on collector availability.
+      - Reject invalid TLS peers and insecure non-loopback export; collector credentials are secret references and never appear in logs or errors.
+      - Document endpoint, headers, TLS trust, per-signal controls, sampling, and disable configuration; observe drops/degradation locally at bounded rates without recursive telemetry loops.

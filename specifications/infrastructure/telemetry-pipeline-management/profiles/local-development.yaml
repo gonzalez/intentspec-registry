@@ -1,0 +1,10 @@
+apiVersion: openintent.io/v1alpha1
+kind: Profile
+name: local-development
+description: A loopback-only development deployment retaining authorization, validation, and secret isolation.
+constraints:
+  - Bind any unencrypted management or agent listener exclusively to loopback addresses.
+  - Keep authentication, role checks, redaction, immutable revisions, and atomic validation enabled.
+  - Use synthetic agents and secret references; never include production credentials in fixtures.
+  - The self-hosted 1000-agent performance gate is not applicable; record this profile exception explicitly.
+  - Execute functional, authorization, boundary, and persistent restart procedures with at least three synthetic agents.

@@ -1,0 +1,52 @@
+apiVersion: openintent.io/v1alpha1
+kind: Specification
+metadata:
+  name: telemetry-pipeline-management
+  namespace: infrastructure
+  displayName: Telemetry Pipeline Management
+  version: 1.1.1
+  description: Manage telemetry agent fleets and compose, validate, and deliver pipelines for metrics, logs, and traces without prescribing a collector or backend.
+  category: infrastructure
+  license: Apache-2.0
+  status: experimental
+  maintainers:
+    - name: Specification Contributors
+  tags:
+    - telemetry
+    - metrics
+    - logs
+    - traces
+    - fleet-management
+    - configuration
+spec:
+  formatVersion: 1.0.0
+  implementationIndependent: true
+  artifacts:
+    buildContract: build-contract.yaml
+    implementation: implementation/
+    observability: observability/
+    requirements: requirements.yaml
+    specification: SPEC.md
+    architecture: architecture.md
+    architectureDiagram: architecture-diagram.yaml
+    constraints: constraints.yaml
+    acceptanceTests: acceptance-tests/
+    security: security/
+    profiles: profiles/
+    interfaces: interfaces/
+  capabilities:
+    - agent-inventory
+    - label-based-assignment
+    - pipeline-composition
+    - configuration-validation
+    - desired-applied-reconciliation
+    - agent-lifecycle-operations
+    - portable-resource-export
+  profiles:
+    - name: self-hosted
+      path: profiles/self-hosted.yaml
+    - name: local-development
+      path: profiles/local-development.yaml
+  verification:
+    conformanceSuite: acceptance-tests/
+    required: true

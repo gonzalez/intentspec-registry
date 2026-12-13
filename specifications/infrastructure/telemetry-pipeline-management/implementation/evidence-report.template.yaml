@@ -1,0 +1,34 @@
+kind: ImplementationEvidence
+status: not-run
+verification: self-reported-template-not-independent
+specification:
+  reference: openintent://infrastructure/telemetry-pipeline-management@1.1.1
+  registryUrl: null
+  manifestHash: null
+  artifactHashes: {}
+implementation:
+  repository: null
+  revision: null
+  profile: null
+  environment: null
+  approvedPolicyDigest: null
+execution:
+  startedAt: null
+  finishedAt: null
+  commands: []
+results: []
+resultFields: [requirementId, criterion, testId, status, evidencePath, evidenceSha256, commandExitCode]
+allowedResultStatuses: [passed, failed, blocked, not-run, not-applicable]
+security:
+  reviewer: null
+  reviewDate: null
+  sbom: null
+  vulnerabilityReport: null
+  acceptedRisks: []
+observability:
+  collectorVersion: null
+  correlatedSignalCapture: null
+  outageAndResourceObservations: null
+  privacyAndCardinalityResults: null
+deviations: []
+completionRule: Every must criterion needs passing evidence or an explicit profile applicability rule. Missing evidence is not a pass. Accepted risk does not create independent verification.

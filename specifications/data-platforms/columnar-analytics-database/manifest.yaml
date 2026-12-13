@@ -1,0 +1,47 @@
+apiVersion: openintent.io/v1alpha1
+kind: Specification
+metadata:
+  name: columnar-analytics-database
+  namespace: data-platforms
+  displayName: Columnar Analytics Database
+  version: 1.1.1
+  description: A column-oriented analytical database with SQL, continuous batch ingestion, compressed storage, and optional distributed replication.
+  category: data-platforms
+  license: Apache-2.0
+  status: experimental
+  maintainers:
+    - name: Specification Contributors
+  tags: [analytics, columnar, sql, database, replication]
+spec:
+  formatVersion: 1.0.0
+  implementationIndependent: true
+  artifacts:
+    buildContract: build-contract.yaml
+    implementation: implementation/
+    observability: observability/
+    requirements: requirements.yaml
+    specification: SPEC.md
+    architecture: architecture.md
+    architectureDiagram: architecture-diagram.yaml
+    constraints: constraints.yaml
+    acceptanceTests: acceptance-tests/
+    security: security/
+    profiles: profiles/
+    interfaces: interfaces/
+  capabilities:
+    - columnar-storage
+    - analytical-sql
+    - batch-ingestion
+    - partition-pruning
+    - retention-management
+    - role-based-access
+    - backup-restore
+    - distributed-analytics
+  profiles:
+    - name: single-node
+      path: profiles/single-node.yaml
+    - name: distributed
+      path: profiles/distributed.yaml
+  verification:
+    conformanceSuite: acceptance-tests/
+    required: true

@@ -1,0 +1,10 @@
+apiVersion: openintent.io/v1alpha1
+kind: Profile
+name: local-development
+description: Loopback-only development using deterministic synthetic backends without relaxing security or durability checks.
+constraints:
+  - Bind plaintext application and synthetic backend listeners exclusively to loopback.
+  - Explicitly allow only the exact loopback fixture destinations; all other destination checks remain enabled.
+  - Keep authentication, role checks, secret redaction, revision conflicts, audit, and persistent recovery enabled.
+  - Run all functional and baseline tests with two projects, three roles, and at least two dashboards.
+  - Only the self-hosted 1000-dashboard performance gate is not applicable; record this exception explicitly.

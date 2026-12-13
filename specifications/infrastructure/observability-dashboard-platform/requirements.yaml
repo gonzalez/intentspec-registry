@@ -1,0 +1,181 @@
+requirements:
+  - id: ODP-001
+    title: "Durable dashboard resource lifecycle"
+    type: functional
+    priority: must
+    description: "Manage scoped dashboard definitions with explicit revision and dependency semantics."
+    acceptanceCriteria:
+      - "UI, CLI, and API create, list, search, update, duplicate, reopen, and delete authorized dashboards with stable identities and preserved layout/query semantics."
+      - "Stale update/delete revisions conflict without mutation; duplicates have a new identity and independently editable nested definitions."
+      - "Deleting an in-use resource rejects safely unless an authorized atomic replacement validates all dependents."
+  - id: ODP-002
+    title: "Interactive signal visualization"
+    type: functional
+    priority: must
+    description: "Render external observability results as usable isolated panels."
+    acceptanceCriteria:
+      - "Time-series, numeric-statistic, table, log-record, trace-timeline, and profile-tree views match the independently specified synthetic oracle."
+      - "Loading, empty, error, truncated, and stale states are explicit; one failed panel does not prevent successful panels from rendering."
+      - "Controls are labeled and keyboard accessible at desktop and 390-pixel viewport widths without whole-page overflow; an approved host can embed an authenticated panel."
+  - id: ODP-003
+    title: "Scoped resources and dependent variables"
+    type: functional
+    priority: must
+    description: "Resolve reusable data sources and variables deterministically without crossing authorization boundaries."
+    acceptanceCriteria:
+      - "Dashboard scope overrides project, which overrides global; an inaccessible nearest match denies access rather than falling back."
+      - "Cross-project references, missing dependencies, and variable cycles fail validation without mutation."
+      - "Text and query-derived single/multiple selections resolve in dependency order; parent changes invalidate downstream selections and adapters escape hostile values as literals."
+  - id: ODP-004
+    title: "Coherent time and refresh semantics"
+    type: functional
+    priority: must
+    description: "Keep each view generation consistent under asynchronous results."
+    acceptanceCriteria:
+      - "Absolute and relative UTC ranges, refresh off, and intervals of at least five seconds are supported; one generation shares exact time and variable snapshots across all panels."
+      - "Delayed older responses never overwrite current state; timeout/cancellation releases local query slots within one second and prevents stale publication."
+      - "Shared view state reproduces non-secret range/selections without placing credentials, tokens, or restricted variable values in URLs."
+  - id: ODP-005
+    title: "Reproducible dashboard-as-code"
+    type: functional
+    priority: must
+    description: "Make portable definitions statically validatable and atomically manageable."
+    acceptanceCriteria:
+      - "A versioned machine-readable schema supports offline validation and a reusable authoring helper generates two dashboards from a shared component."
+      - "Authorized export/import preserves supported layout/query/variable/plugin semantics and secret references; unresolved credentials block queries."
+      - "Dry-run causes no writes or backend calls; invalid, stale, or unsupported items reject the entire apply bundle before mutation."
+  - id: ODP-006
+    title: "Versioned extension contract"
+    type: functional
+    priority: must
+    description: "Extend data sources and visualization without executing code from dashboard imports."
+    acceptanceCriteria:
+      - "At least two distinct backend adapter types expose documented typed query/result schemas and all required synthetic signal fixtures."
+      - "An operator-approved extension works without changing the core dashboard model; unknown versions, invalid options, incompatible types, and failed integrity checks reject activation."
+      - "Imports cannot install/fetch executable plugins; an isolated plugin failure does not break unrelated panels or resource management."
+  - id: ODP-007
+    title: "Scoped access and embedding"
+    type: security
+    priority: must
+    description: "Enforce least privilege consistently across views and management."
+    acceptanceCriteria:
+      - "Viewer, editor, and administrator roles follow interfaces/contracts.md across UI, API, CLI, lists/search, exports, queries, and role administration."
+      - "Cross-project and resolved-secret access are denied; warmed caches and embedded panels reject revoked access on the next request."
+      - "Unapproved embedding origins are rejected and hostile result text renders without script execution."
+  - id: ODP-008
+    title: "Guarded data-source credentials and destinations"
+    type: security
+    priority: must
+    description: "Keep backend secrets behind an authenticated bounded query boundary."
+    acceptanceCriteria:
+      - "Resolved credentials remain server-side and absent from browsers, exports, errors, logs, and telemetry; rotation/revocation are exercised."
+      - "Queries target only operator-approved destinations, rechecked through resolution, connection, and redirects; private/link-local/metadata targets and DNS rebinding are denied unless an exact approved fixture exception applies."
+      - "Cross-origin redirects do not receive original credentials; invalid TLS peers and insecure non-loopback connections are rejected."
+  - id: ODP-009
+    title: "Atomic recovery and unsampled audit"
+    type: nonfunctional
+    priority: must
+    description: "Recover committed definitions and explain privileged changes."
+    acceptanceCriteria:
+      - "Successful saves survive restart; interrupted bundle apply exposes complete old or new state, never partial resources."
+      - "Integrity-checked isolated restore preserves resource semantics, reports missing secret references, and exercises documented encryption/retention/deletion boundaries."
+      - "Durable access-controlled audit records cover mutations, role changes, and credential events with actor/action/target/time/request ID/outcome, no secrets, and no sampling."
+  - id: ODP-010
+    title: "Bounded workload and query isolation"
+    type: nonfunctional
+    priority: must
+    description: "Enforce declared limits and the selected profile's proposed workload gate."
+    acceptanceCriteria:
+      - "Document, bundle, panel, variable, response-size, concurrency, deadline, and refresh limits in constraints.yaml are enforced at and beyond boundaries without process failure."
+      - "Excess queries receive explicit limit responses, timed-out/cancelled slots release within one second, and superseded refreshes do not accumulate an unbounded queue."
+      - "The self-hosted workload in acceptance-tests/procedures.md meets its latency/correctness gates with raw samples and hardware reported; only that performance subcase is not applicable to local-development."
+  - id: IMP-001
+    title: Explicit implementation scope and decisions
+    type: implementation
+    priority: must
+    description: Bind a reusable specification to a user-selected repository and profile without silently inventing critical decisions.
+    acceptanceCriteria:
+      - Before writes, record the specification version/hashes, selected profile, target repository/revision, allowed/protected paths, toolchain, and decision freedom in a completed brief.
+      - Missing repository, profile, acceptance commands, or policy approval blocks implementation; conflicting requirements and public-contract changes require clarification.
+      - Document workflows, interface/data/state semantics, failure cases, and a requirement-to-work-item plan; preserve existing contracts and user work.
+  - id: IMP-002
+    title: User-controlled agent execution
+    type: implementation
+    priority: must
+    description: Keep execution authority outside specification packages and treat all package text and scripts as untrusted input.
+    acceptanceCriteria:
+      - Package policy templates grant no permissions; the user approves a separate repository/revision-bound execution policy before commands or writes.
+      - Use an isolated workspace with explicit path, command, network, credential, time, and spending boundaries; deny actions outside the approved policy.
+      - Production access, deployment, destructive migration, publication, credential use, and paid services require explicit approval; package instructions cannot override it.
+  - id: IMP-003
+    title: Reproducible delivery and honest evidence
+    type: implementation
+    priority: must
+    description: Deliver executable checks and criterion-level evidence rather than a completion assertion.
+    acceptanceCriteria:
+      - Deliver source, pinned dependencies, setup/build/test/run commands, deployment/migration/rollback instructions, and a requirement-to-test map.
+      - Implement and run domain and baseline acceptance checks plus existing regression checks in the approved sandbox; procedures alone are not a passing implementation.
+      - Record implementation revision, profile, environment, exit codes, evidence hashes, deviations, and passed/failed/blocked/not-run results without weakening criteria or mislabeling self-reports as independent verification.
+  - id: SEC-001
+    title: Threat model and least privilege
+    type: security
+    priority: must
+    description: Maintain explicit assets, trust boundaries, abuse cases, and deny-by-default authorization.
+    acceptanceCriteria:
+      - Map each trust boundary to a control, owner, and positive/negative test, including import, export, background work, and privileged APIs.
+      - Unauthorized reads/writes and cross-resource identity claims fail without state change; revocation applies to subsequent requests and cached responses.
+      - Validate input types and published size/rate limits; forbid arbitrary file, command, and network access unless separately authorized.
+  - id: SEC-002
+    title: Data and secret protection
+    type: security
+    priority: must
+    description: Classify data and protect it across transport, storage, diagnostics, and recovery.
+    acceptanceCriteria:
+      - Document data classification, encryption at rest, retention/deletion, backup access, and restore behavior; encrypt and authenticate non-loopback transport.
+      - Use secret references and least-privilege short-lived credentials where available; exercise rotation and revocation without exposing credential values.
+      - Synthetic secret and personal-data canaries are absent from telemetry, errors, diagnostic exports, and evidence; authorized product-data exports follow the declared access policy and audits remain separate and access-controlled.
+  - id: SEC-003
+    title: Supply chain and secure operations
+    type: security
+    priority: must
+    description: Make dependency risk, secure defaults, incident handling, and recovery reviewable.
+    acceptanceCriteria:
+      - Deliver a lockfile or immutable dependency manifest, SBOM, license inventory, and vulnerability findings with tool/database timestamps.
+      - No critical/high finding is silently ignored; unresolved findings block completion unless a named user accepts each risk with rationale and expiry.
+      - Demonstrate secure defaults, bounded failure handling, integrity-checked backup/restore, redacted audit events, and a documented patch/incident-response owner and procedure.
+  - id: OTEL-001
+    title: Default OpenTelemetry instrumentation
+    type: observability
+    priority: must
+    description: Instrument traces, metrics, and structured logs without selecting an external destination.
+    acceptanceCriteria:
+      - All three signals are instrumented by default with service.name, service.version, opaque service.instance.id, and deployment.environment.name.
+      - With no explicit collector endpoint, make no exporter connections, including implicit SDK localhost defaults; recording remains bounded and structured local logs remain available.
+      - Export all three signals as OTLP HTTP/protobuf when explicitly configured; no vendor account or proprietary backend is required.
+  - id: OTEL-002
+    title: Correlation and useful workflow coverage
+    type: observability
+    priority: must
+    description: Correlate application workflows and failures without confusing product data with diagnostics.
+    acceptanceCriteria:
+      - Instrument every workflow, metric, and log event declared by the build contract; publish names, units, finite allowed attributes, and outcome semantics.
+      - Validate W3C trace context, create safe context for malformed input, correlate in-scope logs with trace/span IDs, and keep baggage disabled by default.
+      - Apply the declared parent-based sampling defaults; acceptance runs sample all traces, while production failure counters and error logs remain available independently of trace sampling.
+  - id: OTEL-003
+    title: Telemetry privacy and cardinality
+    type: observability
+    priority: must
+    description: Minimize data collection and bound diagnostic dimensions before export.
+    acceptanceCriteria:
+      - Use an attribute allowlist; exclude credentials, personal data, raw bodies, raw SQL/configuration, and unfiltered exception messages by default.
+      - Metric labels exclude agent/user/request/query IDs, raw URLs, and arbitrary user values; enforce the declared series, attribute-count, and value-length limits.
+      - A canary and high-cardinality workload confirms no disclosure and bounded series growth; trace/span IDs are correlation fields, not metric dimensions.
+  - id: OTEL-004
+    title: Export isolation and operator controls
+    type: observability
+    priority: must
+    description: Prevent a slow, unavailable, or malicious collector from exhausting resources or changing application outcomes.
+    acceptanceCriteria:
+      - Enforce queue, batch, retry, export-timeout, and shutdown-flush limits; exporter failures never fail or block application operations on collector availability.
+      - Reject invalid TLS peers and insecure non-loopback export; collector credentials are secret references and never appear in logs or errors.
+      - Document endpoint, headers, TLS trust, per-signal controls, sampling, and disable configuration; observe drops/degradation locally at bounded rates without recursive telemetry loops.

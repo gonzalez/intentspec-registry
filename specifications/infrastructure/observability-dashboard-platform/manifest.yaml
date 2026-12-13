@@ -1,0 +1,52 @@
+apiVersion: openintent.io/v1alpha1
+kind: Specification
+metadata:
+  name: observability-dashboard-platform
+  namespace: infrastructure
+  displayName: Observability Dashboard Platform
+  version: 1.0.1
+  description: Compose interactive observability dashboards over external data sources with scoped variables, versioned plugins, guarded queries, and reproducible dashboard-as-code workflows.
+  category: infrastructure
+  license: Apache-2.0
+  status: experimental
+  maintainers:
+    - name: Specification Contributors
+  tags:
+    - observability
+    - dashboards
+    - visualization
+    - dashboard-as-code
+    - metrics
+    - plugins
+spec:
+  formatVersion: 1.0.0
+  implementationIndependent: true
+  artifacts:
+    buildContract: build-contract.yaml
+    implementation: implementation/
+    observability: observability/
+    requirements: requirements.yaml
+    specification: SPEC.md
+    architecture: architecture.md
+    architectureDiagram: architecture-diagram.yaml
+    constraints: constraints.yaml
+    acceptanceTests: acceptance-tests/
+    security: security/
+    profiles: profiles/
+    interfaces: interfaces/
+  capabilities:
+    - interactive-dashboards
+    - scoped-resources-and-variables
+    - dashboard-as-code
+    - versioned-plugins
+    - guarded-backend-queries
+    - authenticated-embedding
+    - portable-resource-export
+  profiles:
+    - name: self-hosted
+      path: profiles/self-hosted.yaml
+    - name: local-development
+      path: profiles/local-development.yaml
+  verification:
+    conformanceSuite: acceptance-tests/
+    required: true

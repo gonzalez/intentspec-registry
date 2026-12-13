@@ -1,0 +1,18 @@
+constraints:
+  - No mandatory vendor, implementation language, SDK language, database, UI framework, or hosted service.
+  - Runtime dashboard imports are declarative data and cannot execute scripts, templates, or install plugins.
+  - Resource documents are at most 1 MiB each; import bundles at most 10 MiB and 100 resources, with atomic validation and commit.
+  - Each dashboard has at most 100 panels and 50 variables; variable dependency cycles are rejected.
+  - Queries have a maximum 10-second deadline, 8 concurrent queries per principal, and 32 per instance; excess work receives an explicit limit response with no unbounded queue.
+  - Each backend response is limited to 5 MiB; oversized responses fail that panel without process failure.
+  - Automatic refresh is disabled or at least 5 seconds; superseded generations are cancelled or discarded.
+security:
+  - Deny anonymous access by default; no shared production credential or insecure non-loopback transport.
+  - Credentials remain server-side and portable resources contain secret references only.
+  - Destination policy includes DNS rebinding, redirects, private addresses, loopback, link-local, and cloud metadata targets.
+  - Render text and query results as data, never executable HTML; embedding requires approved origins and authenticated access.
+outOfScope:
+  - Telemetry ingestion, long-term data storage, alert evaluation, and implementing external query engines.
+  - Universal third-party dashboard migration or mandatory compatibility with branded formats and protocols.
+  - Public unauthenticated sharing, automatic code installation, and mandatory multi-instance clustering.
+  - Independent verification or product conformance without an actual implementation and executable evidence.

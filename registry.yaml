@@ -1,0 +1,30 @@
+apiVersion: openintent.io/v1alpha1
+kind: Registry
+categories:
+  - id: applications
+    name: Applications
+    description: Intent for the software people use every day.
+  - id: infrastructure
+    name: Infrastructure
+    description: Resilient foundations, independent of your stack.
+  - id: security
+    name: Security
+    description: Security controls, identity, and trust boundaries.
+  - id: networking
+    name: Networking
+    description: Connected systems with explicit policies.
+  - id: developer-tools
+    name: Developer tools
+    description: Better workflows for builders and factories.
+  - id: data-platforms
+    name: Data platforms
+    description: Reliable pipelines and governed data.
+  - id: ai-infrastructure
+    name: AI infrastructure
+    description: Private, observable model and agent infrastructure.
+  - id: integrations
+    name: Integrations
+    description: Contracts that connect independent systems.
+  - id: automation
+    name: Automation
+    description: Repeatable processes, specified once.

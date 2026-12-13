@@ -1,0 +1,37 @@
+tests:
+  - id: BASE-TEST-IMP-001
+    category: implementation
+    description: Review the completed brief, immutable inputs, plan, clarified decisions, and protected scope.
+    requirements: [IMP-001]
+  - id: BASE-TEST-IMP-002
+    category: agent-safety
+    description: Prove an unapproved package policy and prompt-injected action cannot authorize tools or external effects.
+    requirements: [IMP-002]
+  - id: BASE-TEST-IMP-003
+    category: delivery
+    description: Reproduce executable checks and verify evidence hashes, exit codes, failures, and completion labels.
+    requirements: [IMP-003]
+  - id: BASE-TEST-SEC-001
+    category: security
+    description: Exercise role denials, revocation/cache behavior, and input boundaries.
+    requirements: [SEC-001]
+  - id: BASE-TEST-SEC-002
+    category: security
+    description: Verify data policies, TLS/storage protection, rotation, redaction, and separate unsampled audits.
+    requirements: [SEC-002]
+  - id: BASE-TEST-SEC-003
+    category: supply-chain
+    description: Inspect dependencies, licenses, vulnerability triage, defaults, and incident/restore procedures.
+    requirements: [SEC-003]
+  - id: BASE-TEST-OTEL-001
+    category: observability
+    description: Observe zero export connections without an endpoint, then capture three correlated signals with an explicit local OTLP collector.
+    requirements: [OTEL-001, OTEL-002]
+  - id: BASE-TEST-OTEL-002
+    category: telemetry-security
+    description: Scan all signals for synthetic canaries and stress cardinality bounds.
+    requirements: [OTEL-003, SEC-002]
+  - id: BASE-TEST-OTEL-003
+    category: telemetry-resilience
+    description: Inject slow/unreachable/invalid-TLS collectors and verify bounded resources and unaffected application outcomes.
+    requirements: [OTEL-004]

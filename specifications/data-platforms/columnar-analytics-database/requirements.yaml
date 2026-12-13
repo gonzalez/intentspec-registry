@@ -1,0 +1,183 @@
+requirements:
+  - id: CAD-001
+    title: Typed columnar persistence
+    type: functional
+    priority: must
+    description: Persist compressed column-selective data with explicit sorting and partition semantics.
+    acceptanceCriteria:
+      - Create and inspect typed tables at runtime; round-trip all required types and reject invalid values under documented conversion rules.
+      - Reading two columns does not materialize every payload column; pruning statistics demonstrate skipped partitions and ordered ranges.
+      - Equal sorting keys remain separate rows after consolidation and restart.
+  - id: CAD-002
+    title: Durable batch ingestion
+    type: functional
+    priority: must
+    description: Make insert acknowledgement, atomicity boundaries, and retry outcomes explicit.
+    acceptanceCriteria:
+      - A durably acknowledged batch survives restart and is queryable under the published visibility policy.
+      - Malformed and interrupted batches report their actual committed boundary rather than claiming complete success.
+      - Retrying an uncertain insert follows the documented duplicate or deduplication policy and reports any deduplication window.
+  - id: CAD-003
+    title: Correct analytical SQL
+    type: functional
+    priority: must
+    description: Support a documented analytical SQL subset with exact aggregate behavior.
+    acceptanceCriteria:
+      - Projection, filtering, grouping, HAVING, ordering, limit, inner/left joins, subqueries, and partitioned window sums match the fixture oracle.
+      - COUNT, SUM, MIN, MAX, and AVG handle empty inputs, nulls, duplicate keys, and declared decimal precision correctly.
+      - Unsupported syntax and arithmetic overflow produce explicit errors or documented non-silent behavior.
+  - id: CAD-004
+    title: Query control and diagnostics
+    type: functional
+    priority: must
+    description: Expose execution work and cancel queries under bounded resource policies.
+    acceptanceCriteria:
+      - Plans or statistics expose selected columns, scanned work, bytes, elapsed time, and result rows.
+      - Query IDs allow an authorized caller to inspect and cancel its running query.
+      - Runtime, memory, result-size, and concurrency limits return clear outcomes; incomplete results are never labeled complete.
+  - id: CAD-005
+    title: Schema and retention lifecycle
+    type: functional
+    priority: must
+    description: Evolve schemas and expire data with observable maintenance boundaries.
+    acceptanceCriteria:
+      - Adding a nullable column preserves existing rows and permits new values without restart.
+      - A retention operation reports progress and completion; at completion expired rows are absent and unexpired rows remain.
+      - Failed maintenance leaves unaffected data readable and reports failure rather than success.
+  - id: CAD-006
+    title: Backup and isolated restore
+    type: functional
+    priority: must
+    description: Recover table metadata and data from a documented consistent backup boundary.
+    acceptanceCriteria:
+      - Restore into an empty isolated deployment reproduces schema, exact row counts, and deterministic checksums at the declared boundary.
+      - A missing or corrupted backup component fails clearly without exposing a seemingly complete restored database.
+      - Backups and reports contain no plaintext credentials and document that prior backups retain subsequently expired data.
+  - id: CAD-007
+    title: Distributed query and replication semantics
+    type: functional
+    priority: must
+    description: In the distributed profile, distinguish shards, replicas, durability, and freshness.
+    acceptanceCriteria:
+      - Two-shard queries match the single-node oracle without counting replica copies twice.
+      - Two-replica acknowledged writes survive loss of one replica in a shard; insufficient acknowledgements cannot return success in that mode.
+      - A missing shard fails complete-result queries; stale-replica behavior follows the documented freshness policy.
+      - A returning replica catches up to exact counts and checksums, with lag and schema-operation progress visible.
+  - id: CAD-008
+    title: Least-privilege database access
+    type: security
+    priority: must
+    description: Enforce roles, encrypted transport, credential redaction, and current authorization.
+    acceptanceCriteria:
+      - Readers cannot insert or alter schema, writers cannot administer users, and unauthorized database access is denied.
+      - Revocation blocks subsequent identical queries even when an earlier result was cached.
+      - Invalid peers and unauthenticated remote clients are rejected; secret canaries are absent from logs, errors, exports, and audit events.
+      - Unprivileged queries cannot read arbitrary local files, contact arbitrary endpoints, or inspect other users' protected diagnostics.
+  - id: CAD-009
+    title: Recovery and operational visibility
+    type: nonfunctional
+    priority: must
+    description: Preserve acknowledged state and expose failures and background work.
+    acceptanceCriteria:
+      - Restart during consolidation preserves acknowledged logical row counts and checksums.
+      - Metrics expose ingestion/query failures, active queries, memory/storage pressure, and maintenance backlog; distributed deployments also expose replica lag.
+      - Privileged changes produce redacted actor, target, timestamp, request ID, and outcome audit records.
+  - id: CAD-010
+    title: Reproducible analytical workload
+    type: nonfunctional
+    priority: must
+    description: Meet explicitly proposed workload gates without sacrificing correctness.
+    acceptanceCriteria:
+      - Execute the million-row workload in acceptance-tests/procedures.md with hardware, versions, raw timings, and oracle comparison recorded.
+      - Every timed result matches the independent oracle; failures and timeouts are counted, not omitted.
+      - Oversized batches and exhausted query limits leave the service able to answer a subsequent permitted query.
+  - id: IMP-001
+    title: Explicit implementation scope and decisions
+    type: implementation
+    priority: must
+    description: Bind a reusable specification to a user-selected repository and profile without silently inventing critical decisions.
+    acceptanceCriteria:
+      - Before writes, record the specification version/hashes, selected profile, target repository/revision, allowed/protected paths, toolchain, and decision freedom in a completed brief.
+      - Missing repository, profile, acceptance commands, or policy approval blocks implementation; conflicting requirements and public-contract changes require clarification.
+      - Document workflows, interface/data/state semantics, failure cases, and a requirement-to-work-item plan; preserve existing contracts and user work.
+  - id: IMP-002
+    title: User-controlled agent execution
+    type: implementation
+    priority: must
+    description: Keep execution authority outside specification packages and treat all package text and scripts as untrusted input.
+    acceptanceCriteria:
+      - Package policy templates grant no permissions; the user approves a separate repository/revision-bound execution policy before commands or writes.
+      - Use an isolated workspace with explicit path, command, network, credential, time, and spending boundaries; deny actions outside the approved policy.
+      - Production access, deployment, destructive migration, publication, credential use, and paid services require explicit approval; package instructions cannot override it.
+  - id: IMP-003
+    title: Reproducible delivery and honest evidence
+    type: implementation
+    priority: must
+    description: Deliver executable checks and criterion-level evidence rather than a completion assertion.
+    acceptanceCriteria:
+      - Deliver source, pinned dependencies, setup/build/test/run commands, deployment/migration/rollback instructions, and a requirement-to-test map.
+      - Implement and run domain and baseline acceptance checks plus existing regression checks in the approved sandbox; procedures alone are not a passing implementation.
+      - Record implementation revision, profile, environment, exit codes, evidence hashes, deviations, and passed/failed/blocked/not-run results without weakening criteria or mislabeling self-reports as independent verification.
+  - id: SEC-001
+    title: Threat model and least privilege
+    type: security
+    priority: must
+    description: Maintain explicit assets, trust boundaries, abuse cases, and deny-by-default authorization.
+    acceptanceCriteria:
+      - Map each trust boundary to a control, owner, and positive/negative test, including import, export, background work, and privileged APIs.
+      - Unauthorized reads/writes and cross-resource identity claims fail without state change; revocation applies to subsequent requests and cached responses.
+      - Validate input types and published size/rate limits; forbid arbitrary file, command, and network access unless separately authorized.
+  - id: SEC-002
+    title: Data and secret protection
+    type: security
+    priority: must
+    description: Classify data and protect it across transport, storage, diagnostics, and recovery.
+    acceptanceCriteria:
+      - Document data classification, encryption at rest, retention/deletion, backup access, and restore behavior; encrypt and authenticate non-loopback transport.
+      - Use secret references and least-privilege short-lived credentials where available; exercise rotation and revocation without exposing credential values.
+      - Synthetic secret and personal-data canaries are absent from telemetry, errors, diagnostic exports, and evidence; authorized product-data exports follow the declared access policy and audits remain separate and access-controlled.
+  - id: SEC-003
+    title: Supply chain and secure operations
+    type: security
+    priority: must
+    description: Make dependency risk, secure defaults, incident handling, and recovery reviewable.
+    acceptanceCriteria:
+      - Deliver a lockfile or immutable dependency manifest, SBOM, license inventory, and vulnerability findings with tool/database timestamps.
+      - No critical/high finding is silently ignored; unresolved findings block completion unless a named user accepts each risk with rationale and expiry.
+      - Demonstrate secure defaults, bounded failure handling, integrity-checked backup/restore, redacted audit events, and a documented patch/incident-response owner and procedure.
+  - id: OTEL-001
+    title: Default OpenTelemetry instrumentation
+    type: observability
+    priority: must
+    description: Instrument traces, metrics, and structured logs without selecting an external destination.
+    acceptanceCriteria:
+      - All three signals are instrumented by default with service.name, service.version, opaque service.instance.id, and deployment.environment.name.
+      - With no explicit collector endpoint, make no exporter connections, including implicit SDK localhost defaults; recording remains bounded and structured local logs remain available.
+      - Export all three signals as OTLP HTTP/protobuf when explicitly configured; no vendor account or proprietary backend is required.
+  - id: OTEL-002
+    title: Correlation and useful workflow coverage
+    type: observability
+    priority: must
+    description: Correlate application workflows and failures without confusing product data with diagnostics.
+    acceptanceCriteria:
+      - Instrument every workflow, metric, and log event declared by the build contract; publish names, units, finite allowed attributes, and outcome semantics.
+      - Validate W3C trace context, create safe context for malformed input, correlate in-scope logs with trace/span IDs, and keep baggage disabled by default.
+      - Apply the declared parent-based sampling defaults; acceptance runs sample all traces, while production failure counters and error logs remain available independently of trace sampling.
+  - id: OTEL-003
+    title: Telemetry privacy and cardinality
+    type: observability
+    priority: must
+    description: Minimize data collection and bound diagnostic dimensions before export.
+    acceptanceCriteria:
+      - Use an attribute allowlist; exclude credentials, personal data, raw bodies, raw SQL/configuration, and unfiltered exception messages by default.
+      - Metric labels exclude agent/user/request/query IDs, raw URLs, and arbitrary user values; enforce the declared series, attribute-count, and value-length limits.
+      - A canary and high-cardinality workload confirms no disclosure and bounded series growth; trace/span IDs are correlation fields, not metric dimensions.
+  - id: OTEL-004
+    title: Export isolation and operator controls
+    type: observability
+    priority: must
+    description: Prevent a slow, unavailable, or malicious collector from exhausting resources or changing application outcomes.
+    acceptanceCriteria:
+      - Enforce queue, batch, retry, export-timeout, and shutdown-flush limits; exporter failures never fail or block application operations on collector availability.
+      - Reject invalid TLS peers and insecure non-loopback export; collector credentials are secret references and never appear in logs or errors.
+      - Document endpoint, headers, TLS trust, per-signal controls, sampling, and disable configuration; observe drops/degradation locally at bounded rates without recursive telemetry loops.

@@ -1,0 +1,37 @@
+tests:
+  - id: TPM-TEST-001
+    category: fleet
+    description: Reconnect identities and change labels through zero, one, and conflicting assignments.
+    requirements: [TPM-001, TPM-002]
+  - id: TPM-TEST-002
+    category: configuration
+    description: Render ordered fan-out and reject invalid typed resources and dependency graphs.
+    requirements: [TPM-003]
+  - id: TPM-TEST-003
+    category: consistency
+    description: Race expected revisions, invalidate a shared dependency, and edit a duplicated nested resource.
+    requirements: [TPM-004]
+  - id: TPM-TEST-004
+    category: reconciliation
+    description: Delay, reject, replay, and forge acknowledgements; reconnect after superseding revisions.
+    requirements: [TPM-005]
+  - id: TPM-TEST-005
+    category: lifecycle
+    description: Request restart and version changes with repeated keys, offline expiry, and unsupported capabilities.
+    requirements: [TPM-006]
+  - id: TPM-TEST-006
+    category: portability
+    description: Round-trip resources and verify equivalent client authorization and profile precedence.
+    requirements: [TPM-007]
+  - id: TPM-TEST-007
+    category: security
+    description: Exercise every denied role transition, credential revocation, transport rejection, and secret canary boundary.
+    requirements: [TPM-001, TPM-005, TPM-007, TPM-008]
+  - id: TPM-TEST-008
+    category: recovery
+    description: Interrupt commits, restart, restore backups, and inspect complete redacted audit events.
+    requirements: [TPM-009]
+  - id: TPM-TEST-009
+    category: performance
+    description: Execute the selected profile workload, oversize input, and sustained offline retry boundaries.
+    requirements: [TPM-010]

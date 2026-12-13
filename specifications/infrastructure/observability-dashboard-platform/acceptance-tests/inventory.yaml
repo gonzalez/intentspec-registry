@@ -1,0 +1,41 @@
+tests:
+  - id: ODP-TEST-001
+    category: functional
+    description: "Durable dashboard resource lifecycle; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-001]
+  - id: ODP-TEST-002
+    category: functional
+    description: "Interactive signal visualization; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-002]
+  - id: ODP-TEST-003
+    category: functional
+    description: "Scoped resources and dependent variables; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-003]
+  - id: ODP-TEST-004
+    category: functional
+    description: "Coherent time and refresh semantics; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-004]
+  - id: ODP-TEST-005
+    category: functional
+    description: "Reproducible dashboard-as-code; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-005]
+  - id: ODP-TEST-006
+    category: functional
+    description: "Versioned extension contract; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-006]
+  - id: ODP-TEST-007
+    category: security
+    description: "Scoped access and embedding; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-007]
+  - id: ODP-TEST-008
+    category: security
+    description: "Guarded data-source credentials and destinations; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-008]
+  - id: ODP-TEST-009
+    category: functional
+    description: "Atomic recovery and unsampled audit; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-009]
+  - id: ODP-TEST-010
+    category: performance
+    description: "Bounded workload and query isolation; execute the corresponding procedure and retain criterion-level evidence."
+    requirements: [ODP-010]

@@ -1,0 +1,18 @@
+title: Telemetry control and data flow
+description: Operators validate desired revisions in the control plane. Agents receive configuration and acknowledge application; telemetry flows directly from agents to external destinations.
+nodes:
+  - { id: clients, label: UI and CLI, detail: Authorized operators, column: 0, row: 0 }
+  - { id: validation, label: Management boundary, detail: Authenticate and validate, column: 0, row: 1 }
+  - { id: store, label: Revision store, detail: Atomic durable state, column: 1, row: 1 }
+  - { id: resolver, label: Assignment resolver, detail: Labels select desired revisions, column: 0, row: 2 }
+  - { id: adapter, label: Delivery adapter, detail: Render and reconcile, column: 0, row: 3 }
+  - { id: agents, label: Telemetry agents, detail: Last confirmed applied revision, column: 1, row: 3 }
+  - { id: destinations, label: External destinations, detail: Receive telemetry, column: 1, row: 4 }
+edges:
+  - { from: clients, to: validation, label: Resource changes }
+  - { from: validation, to: store, label: Commit }
+  - { from: store, to: resolver, label: Desired state }
+  - { from: resolver, to: adapter, label: Assign }
+  - { from: adapter, to: agents, label: Configure }
+  - { from: agents, to: store, label: Acknowledge }
+  - { from: agents, to: destinations, label: "Metrics, logs, traces" }
