@@ -2,7 +2,7 @@ kind: ImplementationEvidence
 status: not-run
 verification: self-reported-template-not-independent
 specification:
-  reference: openintent://data-platforms/columnar-analytics-database@1.1.1
+  reference: openintent://data-platforms/columnar-analytics-database@1.1.2
   registryUrl: null
   manifestHash: null
   artifactHashes: {}

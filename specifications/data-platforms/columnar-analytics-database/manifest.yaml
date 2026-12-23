@@ -4,7 +4,7 @@ metadata:
   name: columnar-analytics-database
   namespace: data-platforms
   displayName: Columnar Analytics Database
-  version: 1.1.1
+  version: 1.1.2
   description: A column-oriented analytical database with SQL, continuous batch ingestion, compressed storage, and optional distributed replication.
   category: data-platforms
   license: Apache-2.0

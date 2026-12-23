@@ -2,7 +2,7 @@ kind: ImplementationEvidence
 status: not-run
 verification: self-reported-template-not-independent
 specification:
-  reference: openintent://infrastructure/telemetry-pipeline-management@1.1.1
+  reference: openintent://infrastructure/telemetry-pipeline-management@1.1.2
   registryUrl: null
   manifestHash: null
   artifactHashes: {}

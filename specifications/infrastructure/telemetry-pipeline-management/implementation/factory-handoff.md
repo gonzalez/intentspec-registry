@@ -2,7 +2,7 @@
 
 This is a portable OpenIntent implementation handoff for Factory or another software factory. It is not a Factory configuration, execution policy, live integration, or verification result. No Warp adapter is required.
 
-Specification reference: `openintent://infrastructure/telemetry-pipeline-management@1.1.1`.
+Specification reference: `openintent://infrastructure/telemetry-pipeline-management@1.1.2`.
 
 ## Copy the whole package
 
