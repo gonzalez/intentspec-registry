@@ -1,4 +1,4 @@
-# Submit a FactorySpec
+# Submit an IntentSpec
 
 1. Fork this repository.
 2. Copy a package into `specifications/{namespace}/{name}` and replace its content with your specification. Directory and manifest namespace/name must agree. Register new categories in `registry.yaml`.

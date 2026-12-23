@@ -4,7 +4,7 @@ metadata:
   name: telemetry-pipeline-management
   namespace: infrastructure
   displayName: Telemetry Pipeline Management
-  version: 1.1.1
+  version: 1.1.2
   description: Manage telemetry agent fleets and compose, validate, and deliver pipelines for metrics, logs, and traces without prescribing a collector or backend.
   category: infrastructure
   license: Apache-2.0

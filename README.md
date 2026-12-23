@@ -1,6 +1,8 @@
-# FactorySpec Registry
+# IntentSpec Registry
 
-Public, Git-backed FactorySpec submissions for OpenIntent. Website source is maintained separately in a private repository and served by Vercel.
+Public, Git-backed IntentSpec submissions for OpenIntent. IntentSpec describes what software must do, not how to configure or operate a software factory. OpenIntent is the registry; IntentSpec is the vendor-neutral specification format. Website source is maintained separately in a private repository and served by Vercel.
+
+Previously named FactorySpec. This is a terminology change, not a new schema: `openintent.io/v1alpha1`, format versions, specification identifiers, and existing published releases remain compatible. Optional adapters, including Warp, are separate from the core format.
 
 ## Submit a specification
 

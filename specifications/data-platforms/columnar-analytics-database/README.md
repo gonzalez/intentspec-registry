@@ -1,6 +1,6 @@
 # Columnar Analytics Database
 
-An experimental FactorySpec for analytical SQL over continuously ingested, compressed, column-oriented data. It is not a transactional application database, a mandatory cloud service, or a promise of compatibility with any particular SQL dialect.
+An experimental IntentSpec for analytical SQL over continuously ingested, compressed, column-oriented data. It is not a transactional application database, a mandatory cloud service, or a promise of compatibility with any particular SQL dialect.
 
 Read SPEC.md and requirements.yaml, select single-node or distributed, implement the logical interfaces, then execute the acceptance procedures. The distributed profile adds two shards with two replicas each and explicit failure semantics.
 
@@ -10,7 +10,7 @@ All numeric gates and security requirements are proposed acceptance targets, not
 
 Architecture includes a portable `architecture-diagram.yaml` alongside the written explanation.
 
-Immutable reference: `openintent://data-platforms/columnar-analytics-database@1.1.1`.
+Immutable reference: `openintent://data-platforms/columnar-analytics-database@1.1.2`.
 
 ## Test with Factory
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+Rename the format to IntentSpec and update package references. This documentation-only patch leaves requirements, schemas, profiles, acceptance criteria, and unapproved/not-run evidence unchanged.
+
 ## 1.1.0
 
 Add ten must-priority implementation, security, and OpenTelemetry requirements, a validated build contract, unapproved execution-policy/brief templates, structured evidence, and mapped acceptance procedures. Instrumentation defaults on; export requires explicit configuration. No implementation verification asserted.

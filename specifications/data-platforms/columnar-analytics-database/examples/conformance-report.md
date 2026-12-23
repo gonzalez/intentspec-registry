@@ -2,7 +2,7 @@
 
 Status: **NOT RUN. No implementation independently verified.**
 
-- Specification: openintent://data-platforms/columnar-analytics-database@1.1.1
+- Specification: openintent://data-platforms/columnar-analytics-database@1.1.2
 - Implementation revision, profile, and dialect mapping: not supplied
 - Hardware, durability settings, and resource limits: not supplied
 - CAD-TEST-001 through CAD-TEST-006: not run

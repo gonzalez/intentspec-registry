@@ -1,5 +1,5 @@
 {
-  "name": "factoryspec-registry-validator",
+  "name": "intentspec-registry-validator",
   "version": "0.1.0",
   "private": true,
   "type": "module",

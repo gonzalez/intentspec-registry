@@ -2,7 +2,7 @@
 
 Status: **NOT RUN. No implementation verified.**
 
-- Specification: openintent://infrastructure/telemetry-pipeline-management@1.1.1
+- Specification: openintent://infrastructure/telemetry-pipeline-management@1.1.2
 - Implementation revision: not supplied
 - Profile and adapter versions: not selected
 - Hardware and workload evidence: not collected

@@ -1,6 +1,6 @@
 # Telemetry Pipeline Management
 
-An experimental FactorySpec for managing telemetry agent fleets and the configurations they execute. It covers a control plane, not a telemetry storage, query, dashboard, or alerting backend.
+An experimental IntentSpec for managing telemetry agent fleets and the configurations they execute. It covers a control plane, not a telemetry storage, query, dashboard, or alerting backend.
 
 Start with SPEC.md, select a profile, implement the requirements, then collect evidence using acceptance-tests/procedures.md. interfaces/contracts.md defines the logical contract; wire syntax, language, collector, deployment tooling, and database remain implementation choices.
 
@@ -12,7 +12,7 @@ No implementation has been independently verified. The acceptance inventory is a
 
 Architecture includes a portable `architecture-diagram.yaml` alongside the written explanation.
 
-Immutable reference: `openintent://infrastructure/telemetry-pipeline-management@1.1.1`.
+Immutable reference: `openintent://infrastructure/telemetry-pipeline-management@1.1.2`.
 
 ## Test with Factory
 

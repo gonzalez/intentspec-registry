@@ -1,7 +1,7 @@
 kind: ImplementationBrief
 status: needs-user-input
 specification:
-  reference: openintent://data-platforms/columnar-analytics-database@1.1.1
+  reference: openintent://data-platforms/columnar-analytics-database@1.1.2
   registryUrl: null
   artifactHashes: {}
 target:
